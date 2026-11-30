@@ -213,7 +213,7 @@ export default function PedidosScreen() {
             </View>
           }
           ListEmptyComponent={
-            aba === 'andamento' && pendentes.length > 0 ? null : (
+            aba === 'andamento' && pendentes.length > 0 ? undefined : (
               <EstadoVazio
                 icone="receipt-outline"
                 titulo={aba === 'andamento' ? 'Nenhum pedido em andamento' : 'Nenhum pedido no histórico'}

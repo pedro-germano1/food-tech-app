@@ -7,26 +7,37 @@ produto, carrinho, checkout (entrega ou retirada), acompanhamento do pedido, his
 > Identidade visual em azul e branco, a partir do logotipo em `assets/logo.png`; o amarelo do pão aparece só em
 > destaques de promoção. Nome e autor ficam em `NOME_LOJA` e `AUTOR`, em `src/config.ts`.
 
-## Como rodar no seu iPhone (Expo Go)
+## Como rodar no notebook e no celular (Expo Go)
 
-Pré-requisitos: Node.js instalado e o app **Expo Go** no celular (celular e computador na mesma rede Wi-Fi).
+O repositório já é um projeto Expo completo (SDK 58): não é preciso criar outro projeto nem copiar pastas.
+
+Pré-requisitos:
+
+- **Node.js 20 ou mais novo** (recomendado: a versão LTS de <https://nodejs.org>) e **Git**.
+- App **Expo Go** atualizado no celular (App Store ou Play Store), com celular e notebook **na mesma rede Wi-Fi**.
 
 ```bash
-# 1. crie um projeto Expo em branco com TypeScript
-npx create-expo-app@latest food-tech --template blank-typescript
-cd food-tech
-
-# 2. instale as dependências (o "expo install" escolhe as versões compatíveis com o seu Expo)
-npx expo install @react-navigation/native @react-navigation/native-stack @react-navigation/bottom-tabs react-native-screens react-native-safe-area-context @react-native-async-storage/async-storage expo-secure-store expo-status-bar @expo/vector-icons
-
-# 3. copie para dentro do projeto: App.tsx (substituindo o existente), a pasta src/ e a pasta assets/ (logotipo e imagens dos produtos)
-
-# 4. inicie
+git clone https://github.com/pedro-germano1/food-tech-app.git
+cd food-tech-app
+npm install
 npx expo start
 ```
 
-Leia o QR Code com a câmera do iPhone (abre no Expo Go). Não é preciso instalar nenhuma biblioteca de
-animação, de fontes ou de ícones além das listadas: tudo usa recursos que já vêm com o Expo.
+O terminal mostra um QR Code:
+
+- **iPhone:** leia com a câmera; abre no Expo Go.
+- **Android:** leia pelo próprio Expo Go ("Scan QR code").
+- **Só no notebook, sem celular:** aperte `w` no terminal para abrir no navegador (prévia web).
+
+Se o celular não conectar (rede da faculdade, firewall, Wi-Fi diferente), use `npx expo start --tunnel`.
+No Windows, permita o Node.js no firewall quando ele perguntar.
+
+Outros comandos:
+
+```bash
+npm test            # testes de domínio e de serviços (API simulada, fila offline)
+npm run typecheck   # checagem de tipos do TypeScript
+```
 
 ## Roteiro de demonstração (modo simulado, sem backend)
 
@@ -86,7 +97,8 @@ Regras que a API precisa seguir:
 ## Estrutura
 
 ```
-App.tsx                      ponto de entrada (provedores + navegação)
+index.ts / App.tsx           ponto de entrada (registro do app; provedores + navegação)
+app.json                     configuração do Expo (nome, ícone, splash)
 src/config.ts                modo simulado/real, URL da API, intervalos, taxa e frete grátis (só estimativa)
 assets/logo.png              logotipo Food Tech (fundo transparente)
 assets/produtos/             imagens dos produtos (ilustrações originais; troque por fotos com o mesmo nome)

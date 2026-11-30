@@ -201,7 +201,7 @@ export default function CardapioScreen() {
             refreshControl={<RefreshControl refreshing={atualizando} onRefresh={() => carregar(true)} colors={[cores.primaria]} />}
             renderItem={({ item }) => <CardProduto produto={item} aoAbrir={abrir} />}
             ListEmptyComponent={
-              erro && produtos.length === 0 ? null : (
+              erro && produtos.length === 0 ? undefined : (
                 <EstadoVazio
                   icone="fast-food-outline"
                   titulo="Nenhum item encontrado"

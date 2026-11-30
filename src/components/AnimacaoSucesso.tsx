@@ -48,7 +48,11 @@ export function AnimacaoSucesso({
 
 const estilos = StyleSheet.create({
   tela: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: cores.fundo,
     alignItems: 'center',
     justifyContent: 'center',
