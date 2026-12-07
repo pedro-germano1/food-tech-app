@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.DS_Store
+.env
+# projeto Expo local onde o codigo e executado (nao versionar)
+food-tech/
